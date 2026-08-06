@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # 🔐 SECURITY
 SECRET_KEY = os.getenv('SECRET_KEY', 'test123')
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 # 📦 APPS
@@ -28,7 +28,7 @@ INSTALLED_APPS = [
     'django_filters',
 ]
 
-# ⚙️ MIDDLEWARE (TO‘G‘RI)
+# ⚙️ MIDDLEWARE
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -55,6 +55,23 @@ DATABASES = {
     }
 }
 
+# ✅ TEMPLATE (ADMIN ISHLASHI UCHUN)
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
 # 🌍 LANGUAGE
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
@@ -78,23 +95,10 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
 }
 
-# 🔑 JWT (optional)
+# 🔑 JWT
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
-TEMPLATES = [
-    {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],  # xohlasang ['templates'] qilasan
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-            ],
-        },
-    },
-]
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
