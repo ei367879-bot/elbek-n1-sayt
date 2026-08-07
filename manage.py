@@ -20,4 +20,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-web: python manage.py migrate && python manage.py runserver 0.0.0.0:$PORT
