@@ -9,3 +9,6 @@ class ProductAdmin(admin.ModelAdmin):
     list_filter = ('category', 'is_active')
     search_fields = ('name', 'description')
     prepopulated_fields = {'slug': ('name',)}
+    fields = ('name', 'slug', 'category', 'price', 'description', 'image', 'is_active')
+    ordering = ('-created_at',)
+    readonly_fields = ('created_at',)

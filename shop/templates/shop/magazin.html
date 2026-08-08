@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magazin - Telefonlar</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #172033; }
+        .page { max-width: 1200px; margin: 0 auto; padding: 16px; }
+        .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+        .header h1 { margin: 0; font-size: 1.75rem; }
+        .header p { margin: 0; color: #475569; font-size: 0.95rem; }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; }
+        .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+        .card .content { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .card h2 { margin: 0; font-size: 1.1rem; }
+        .card p { margin: 0; color: #475569; line-height: 1.5; font-size: 0.95rem; }
+        .price { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+        .btn { padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+        .btn.buy { background: #2563eb; color: white; }
+        .btn.sell { background: #f59e0b; color: #020617; }
+        .empty { padding: 32px; text-align: center; border: 2px dashed #cbd5e1; border-radius: 18px; color: #475569; }
+        @media (max-width: 680px) { .header { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div>
+                <h1>Magazin</h1>
+                <p>Telefonlar bo‘limi — sotib olish va sotish imkoniyati.</p>
+            </div>
+            <a class="btn buy" href="/">Bosh sahifaga</a>
+        </header>
+
+        <div class="products">
+            {% if products %}
+                {% for product in products %}
+                    <article class="card">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}">
+                        {% endif %}
+                        <div class="content">
+                            <h2>{{ product.name }}</h2>
+                            <p><strong>Kategoriya:</strong> {{ product.category }}</p>
+                            <p>{{ product.description|default:'Telefon haqida qisqacha maʼlumot mavjud emas.' }}</p>
+                            <p class="price">${{ product.price }}</p>
+                            <div class="actions">
+                                <a class="btn buy" href="{% url 'product-detail' slug=product.slug %}">Sotib olish</a>
+                                <a class="btn sell" href="mailto:sotish@example.com?subject=Sotish%20{{ product.name }}">Sotish</a>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <div class="empty">
+                    <p>Hozircha telefonlar mavjud emas. Iltimos keyinroq qaytib keling yoki biz bilan bog‘laning.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
