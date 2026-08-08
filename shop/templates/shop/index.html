@@ -230,8 +230,7 @@
                             <p class="price">${{ product.price }}</p>
                             <div class="product-actions">
                                 <a class="btn btn-primary" href="{% url 'add-to-cart' slug=product.slug %}">Sotib olish</a>
-                                <a class="btn btn-secondary" href="{% url 'product-detail' slug=product.slug %}" style="background:#0f172a; color:#fff;">Ma'lumot</a>
-                                <a class="btn btn-secondary" href="{% url 'sell-product' slug=product.slug %}">Sotish</a>
+                                <a class="btn btn-secondary" href="{% url 'product-detail' slug=product.slug %}">Ma'lumot</a>
                             </div>
                         </div>
                     </article>
