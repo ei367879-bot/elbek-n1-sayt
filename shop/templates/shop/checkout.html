@@ -18,7 +18,7 @@
             {% if success %}
                 <h1>To'lov muvaffaqiyatli</h1>
                 <p>Savatingiz bo'shatildi. Rahmat!</p>
-                <a class="btn" href="/magazin/">Magazinga qaytish</a>
+                <a class="btn" href="{% url 'home' %}#magazin">Magazinga qaytish</a>
             {% else %}
                 <h1>To'lov</h1>
                 {% if items %}
@@ -29,7 +29,7 @@
                     </form>
                 {% else %}
                     <p>Sizning savatingiz bo'sh.</p>
-                    <a class="btn" href="/magazin/">Magazinga qaytish</a>
+                    <a class="btn" href="{% url 'home' %}#magazin">Magazinga qaytish</a>
                 {% endif %}
             {% endif %}
         </div>
