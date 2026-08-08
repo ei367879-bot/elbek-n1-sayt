@@ -47,11 +47,14 @@
                         <div class="content">
                             <h2>{{ product.name }}</h2>
                             <p><strong>Kategoriya:</strong> {{ product.category }}</p>
-                            <p>{{ product.description|default:'Telefon haqida qisqacha maʼlumot mavjud emas.' }}</p>
+                            {% if product.description %}
+                                <p>{{ product.description }}</p>
+                            {% endif %}
                             <p class="price">${{ product.price }}</p>
                             <div class="actions">
-                                <a class="btn buy" href="{% url 'product-detail' slug=product.slug %}">Sotib olish</a>
-                                <a class="btn sell" href="mailto:sotish@example.com?subject=Sotish%20{{ product.name }}">Sotish</a>
+                                <a class="btn buy" href="{% url 'add-to-cart' slug=product.slug %}">Sotib olish</a>
+                                <a class="btn" href="{% url 'product-detail' slug=product.slug %}" style="background:#0f172a; color:#fff;">Ma'lumot</a>
+                                <a class="btn sell" href="{% url 'sell-product' slug=product.slug %}">Sotish</a>
                             </div>
                         </div>
                     </article>

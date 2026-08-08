@@ -224,11 +224,14 @@
                         <div class="product-card-body">
                             <h3>{{ product.name }}</h3>
                             <p>Kategoriya: {{ product.category }}</p>
-                            <p>{{ product.description|truncatechars:90 }}</p>
+                            {% if product.description %}
+                                <p>{{ product.description|truncatechars:90 }}</p>
+                            {% endif %}
                             <p class="price">${{ product.price }}</p>
                             <div class="product-actions">
-                                <a class="btn btn-primary" href="{% url 'product-detail' slug=product.slug %}">Sotib olish</a>
-                                <a class="btn btn-secondary" href="mailto:info@example.com?subject=Sotish%20{{ product.name }}">Sotish</a>
+                                <a class="btn btn-primary" href="{% url 'add-to-cart' slug=product.slug %}">Sotib olish</a>
+                                <a class="btn btn-secondary" href="{% url 'product-detail' slug=product.slug %}" style="background:#0f172a; color:#fff;">Ma'lumot</a>
+                                <a class="btn btn-secondary" href="{% url 'sell-product' slug=product.slug %}">Sotish</a>
                             </div>
                         </div>
                     </article>
@@ -292,8 +295,7 @@
                 <div class="footer-right">
                     <h3>Bog‘lanish</h3>
                     <p><a href="#contact">Kontakt sahifasiga o‘tish</a></p>
-                    <p><a href="/magazin/">Magazin</a></p>
-                    <p><a href="/admin/">Admin boshqaruv</a></p>
+                    <p><a href="#magazin">Magazin</a></p>
                 </div>
             </div>
         </footer>

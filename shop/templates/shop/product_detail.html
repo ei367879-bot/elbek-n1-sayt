@@ -25,7 +25,11 @@
             <p><strong>Kategoriya:</strong> {{ product.category }}</p>
             <p>{{ product.description }}</p>
             <p class="price">${{ product.price }}</p>
-            <p><a href="{% url 'home' %}">← Bosh sahifaga qaytish</a></p>
+            <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+                <a class="btn" href="{% url 'add-to-cart' slug=product.slug %}" style="background:#2563eb; color:#fff;">Sotib olish</a>
+                <a class="btn" href="{% url 'sell-product' slug=product.slug %}" style="background:#f59e0b; color:#020617;">Sotish</a>
+            </div>
+            <p style="margin-top:16px;"><a href="{% url 'home' %}">← Bosh sahifaga qaytish</a></p>
         </div>
     </div>
 </body>

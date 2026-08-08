@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'lov</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #172033; }
+        .page { max-width: 980px; margin: 0 auto; padding: 24px; }
+        .card { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); }
+        .btn { display: inline-block; margin-top: 20px; padding: 12px 22px; border-radius: 999px; background: #2563eb; color: white; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            {% if success %}
+                <h1>To'lov muvaffaqiyatli</h1>
+                <p>Savatingiz bo'shatildi. Rahmat!</p>
+                <a class="btn" href="/magazin/">Magazinga qaytish</a>
+            {% else %}
+                <h1>To'lov</h1>
+                {% if items %}
+                    <p>Jami: ${{ total }}</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button class="btn" type="submit">Tasdiqlash va to'lash</button>
+                    </form>
+                {% else %}
+                    <p>Sizning savatingiz bo'sh.</p>
+                    <a class="btn" href="/magazin/">Magazinga qaytish</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
