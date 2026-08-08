@@ -5,7 +5,8 @@ from .models import Product
 
 def home(request):
     products = Product.objects.filter(is_active=True)[:8]
-    return render(request, 'shop/index.html', {'products': products})
+    telefonlar = Product.objects.filter(is_active=True, category=Product.CATEGORY_TELEFON)[:4]
+    return render(request, 'shop/index.html', {'products': products, 'telefonlar': telefonlar})
 
 
 def magazin(request):
